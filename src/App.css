@@ -1,0 +1,282 @@
+/* הגדרת משתני CSS גלובליים */
+:root {
+  --primary-color: #0077b6; /* כחול יפה */
+  --secondary-color: #ffb703; /* כתום/צהוב לגמישות */
+  --light-bg: #f5f8fd; /* רקע בהיר */
+  --text-color: #333;
+}
+
+/* סגנון גוף הדף והטקסט */
+body {
+  font-family: 'Heebo', sans-serif;
+  background-color: var(--light-bg);
+  color: var(--text-color);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  direction: rtl; /* כיווניות ימין לשמאל */
+}
+
+.app {
+  min-height: 100vh;
+  background-color: var(--light-bg);
+}
+
+/* מכולה ראשית */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin: 20px;
+    padding: 15px;
+  }
+}
+
+/* כותרות */
+h1 {
+  color: var(--primary-color);
+  font-weight: 900;
+  text-align: center;
+  font-size: 2.5em;
+  margin-bottom: 5px;
+}
+
+h2 {
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e0eaff;
+  padding-bottom: 10px;
+}
+
+h4 {
+  color: #555;
+  margin-top: 25px;
+  margin-bottom: 10px;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+/* רשת בחירות (Choice Grid) */
+.selection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+/* כרטיס בחירה */
+.choice-card {
+  background-color: #f7f9ff;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid #e0eaff;
+  font-weight: 500;
+  font-size: 0.95em;
+}
+
+.choice-card i {
+  display: block;
+  font-size: 1.8em;
+  margin-bottom: 8px;
+  color: var(--primary-color);
+  transition: color 0.3s ease;
+}
+
+.choice-card:hover {
+  border-color: var(--secondary-color);
+  box-shadow: 0 4px 15px rgba(0, 119, 182, 0.1);
+  transform: translateY(-2px);
+}
+
+/* מצב בחור (Selected State) */
+.choice-card.selected {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: #005f93;
+  box-shadow: 0 6px 20px rgba(0, 119, 182, 0.4);
+  transform: translateY(-1px);
+}
+
+.choice-card.selected i {
+  color: white;
+}
+
+/* סליידרים */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  background: #ddd;
+  border-radius: 5px;
+  outline: none;
+  transition: opacity 0.2s;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+  border: 3px solid white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+  border: 3px solid white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* סליידר גמישות - סגנון שונה */
+.flex-slider::-webkit-slider-thumb {
+  background: var(--secondary-color);
+}
+
+.flex-slider::-moz-range-thumb {
+  background: var(--secondary-color);
+}
+
+/* כפתור ראשי */
+.main-button {
+  display: block;
+  width: 100%;
+  padding: 15px 30px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 12px;
+  font-size: 1.3em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(255, 183, 3, 0.4);
+  font-family: 'Heebo', sans-serif;
+}
+
+.main-button:hover {
+  background-color: #f7a400;
+  box-shadow: 0 8px 20px rgba(255, 183, 3, 0.6);
+  transform: translateY(-2px);
+}
+
+/* סגנונות תתי-סקשנים */
+.sub-section {
+  display: block;
+  background-color: #f0f7ff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #cce0ff;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.sub-section.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-badge {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.7em;
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+.other-dropdown-container {
+  display: none;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.other-dropdown-container.visible {
+  display: block;
+}
+
+.searchable-dropdown {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #cce0ff;
+  border-radius: 8px;
+  font-size: 1em;
+  font-family: 'Heebo', sans-serif;
+  background-color: white;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.searchable-dropdown:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.extra-items-list {
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: #0077b6;
+}
+
+.selected-item {
+  display: inline-block;
+  background-color: #cce0ff;
+  color: #0077b6;
+  padding: 5px 10px;
+  border-radius: 6px;
+  margin-left: 5px;
+  margin-bottom: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.selected-item:hover {
+  background-color: #aad4ff;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2em;
+  }
+  
+  .selection-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+  }
+}
